@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>Gamevault-shop | เติมเกม</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #020617;
+    color: white;
+    text-align: center;
+}
+
+.container {
+    max-width: 400px;
+    margin: auto;
+    padding: 20px;
+}
+
+.card {
+    background: #1e293b;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+h1 {
+    color: gold;
+}
+
+/* ปุ่ม */
+.btn {
+    background: #22c55e;
+    padding: 12px;
+    border-radius: 8px;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+.copy {
+    background: orange;
+    padding: 8px;
+    border-radius: 5px;
+    margin-top: 5px;
+    cursor: pointer;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🎮 Gamevault-shop</h1>
+
+<!-- Wallet -->
+<div class="card">
+<h3>📱 TrueMoney Wallet</h3>
+
+<p id="wallet">099-785-3632</p>
+<div class="copy" onclick="copy('wallet')">คัดลอกเบอร์วอเลท</div>
+
+<p>⚡ เติมไว รองรับทุกเครือข่าย</p>
+</div>
+
+<!-- ธนาคาร -->
+<div class="card">
+<h3>💳 โอนธนาคาร</h3>
+
+<p>กสิกรไทย</p>
+<p id="bank">123-456-7890</p>
+
+<div class="copy" onclick="copy('bank')">คัดลอกเลขบัญชี</div>
+</div>
+
+<!-- QR -->
+<div class="card">
+<h3>📷 สแกนจ่าย</h3>
+<img src="https://via.placeholder.com/200" width="200">
+</div>
+
+<!-- ฟอร์ม -->
+<div class="card">
+<h3>📦 สั่งเติมเกม</h3>
+
+<input id="uid" placeholder="UID">
+
+<select id="game">
+<option>Free Fire</option>
+<option>ROV</option>
+<option>Mobile Legends</option>
+<option>PUBG</option>
+<option>Roblox</option>
+</select>
+
+<select id="amount">
+<option>50 บาท</option>
+<option>100 บาท</option>
+<option>300 บาท</option>
+<option>500 บาท</option>
+</select>
+
+<input id="phone" placeholder="เบอร์ลูกค้า">
+
+<div class="btn" onclick="order()">🚀 ส่งออเดอร์ผ่าน LINE</div>
+
+</div>
+
+</div>
+
+<script>
+function copy(id) {
+    let text = document.getElementById(id).innerText;
+    navigator.clipboard.writeText(text);
+    alert("คัดลอกแล้ว!");
+}
+
+function order() {
+    let uid = document.getElementById("uid").value;
+    let game = document.getElementById("game").value;
+    let amount = document.getElementById("amount").value;
+    let phone = document.getElementById("phone").value;
+
+    let msg =
+    "📦 Gamevault-shop%0A" +
+    "UID: " + uid + "%0A" +
+    "เกม: " + game + "%0A" +
+    "จำนวน: " + amount + "%0A" +
+    "เบอร์: " + phone;
+
+    window.open("https://line.me/R/msg/text/?" + msg);
+}
+</script>
+
+</body>
+</html>
